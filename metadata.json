@@ -1,0 +1,6 @@
+{
+  "name": "Поле чудес · Español — Հայերեն",
+  "description": "Իսպաներենի քերականության ինտերակտիվ «Հրաշքների դաշտ» խաղ հայերեն թարգմանությամբ՝ 3 փուլ և 60 երկխոսություն։",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

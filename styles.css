@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Fraunces', 'Noto Sans Armenian', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Armenian', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFEDD5;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% -5%, rgba(249, 115, 22, 0.32), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 90% 25%, rgba(251, 146, 60, 0.25), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 10% 85%, rgba(245, 158, 11, 0.22), transparent 70%);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Word Tableau Flip Tiles */
+.tile-scene {
+  perspective: 900px;
+}
+
+.tile-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tile-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tile-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+}
+
+.tile-front {
+  background: linear-gradient(165deg, #9A3412 0%, #7C2D12 100%);
+  border: 2px solid rgba(254, 215, 170, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(124, 45, 18, 0.35);
+}
+
+.tile-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(165deg, #FFFFFF 0%, #FEF08A 100%);
+  border: 3px solid #FACC15;
+  color: #7C2D12;
+  box-shadow: 0 10px 24px rgba(124, 45, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Newly revealed tile 3D flip from face-down to face-up */
+@keyframes tileFlipIn {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  60% {
+    transform: rotateY(190deg) scale(1.07);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+.tile-card.is-just-revealed {
+  animation: tileFlipIn 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth translation reveal */
+@keyframes revealFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.translation-reveal {
+  animation: revealFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Wrong answer subtle horizontal shake */
+@keyframes subtleShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.animate-shake {
+  animation: subtleShake 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal pop-in */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-card {
+  animation: modalIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active alphabet panel aura */
+.alphabet-unlocked {
+  border-color: #FEF08A;
+  box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.55), 0 18px 36px rgba(194, 65, 12, 0.35);
+}
+
+/* Spinning drum rotor (compositor-only GPU rotation) */
+.wheel-rotor {
+  transform-origin: 120px 120px;
+  transition: transform 3200ms cubic-bezier(0.12, 0.85, 0.16, 1);
+  will-change: transform;
+}
+
+.wheel-ready-ring {
+  box-shadow: 0 0 0 4px rgba(254, 240, 138, 0.8), 0 14px 32px rgba(124, 45, 18, 0.45);
+}
+
+/* Clickable Spanish line transition */
+.es-clickable {
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessible focus ring */
+button:focus-visible {
+  outline: 3px solid #EA580C;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-card,
+  .tile-card.is-just-revealed,
+  .translation-reveal,
+  .animate-shake,
+  .modal-card,
+  .wheel-rotor {
+    animation: none !important;
+    transition: none !important;
+  }
+}
